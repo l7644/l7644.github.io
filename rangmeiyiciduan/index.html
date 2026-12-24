@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短视频助手_智能剪辑工具_短视频创作平台</title>
+<meta name="description" content="短视频助手是一站式智能短视频创作平台，提供脚本生成、自动剪辑、字幕配音、封面设计、数据复盘与团队协作能力，帮助创作者高效产出优质内容。">
+<meta name="keywords" content="短视频助手,智能剪辑工具,短视频创作平台">
+<meta property="og:title" content="短视频助手_智能剪辑工具_短视频创作平台">
+<meta property="og:description" content="短视频助手提供脚本生成、自动剪辑、字幕配音、封面设计、数据复盘与团队协作能力，助力创作者高效产出优质短视频内容。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.duanshipinzhu-shou.example/">
+<style>
+:root{
+  --brand:#2f5fe0;
+  --brand-dark:#1e3fa8;
+  --brand-soft:#e8eefc;
+  --accent:#f26a3d;
+  --accent-soft:#fdeee8;
+  --ink:#1c2130;
+  --ink-2:#4a5265;
+  --line:#e2e6f0;
+  --bg:#f7f9fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,45,90,.08);
+  --shadow-hover:0 14px 36px rgba(31,45,90,.16);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.25rem;max-width:var(--max);margin:0 auto}
+.logo{font-size:1.28rem;font-weight:800;letter-spacing:.02em;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:700}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:.85rem;color:var(--brand-dark);font-weight:600;
+}
+.nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:9px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;outline-offset:2px;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark)}
+.nav a[aria-current="true"]{color:var(--brand-dark);font-weight:700;background:var(--brand-soft)}
+.header-cta{
+  background:var(--brand);color:#fff;border:none;border-radius:10px;
+  padding:.55rem 1.05rem;font-size:.94rem;font-weight:600;
+  transition:transform .18s,background .2s,box-shadow .2s;
+}
+.header-cta:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 6px 16px rgba(47,95,224,.32)}
+.header-cta:active{transform:translateY(0)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(47,95,224,.14),transparent 62%),
+    radial-gradient(700px 380px at 6% 110%,rgba(242,106,61,.12),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,#f4f7fe 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:3.6rem 0 3.2rem}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--accent-soft);color:#b84417;border-radius:999px;
+  font-size:.8rem;font-weight:700;padding:.3rem .8rem;margin-bottom:1rem;letter-spacing:.02em;
+}
+.hero h1{font-size:clamp(1.75rem,4vw,2.55rem);font-weight:800;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{font-size:1.05rem;color:var(--ink-2);max-width:36em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  border-radius:11px;padding:.72rem 1.35rem;font-size:.98rem;font-weight:600;
+  border:1px solid transparent;transition:transform .18s,box-shadow .2s,background .2s,color .2s;
+  display:inline-flex;align-items:center;gap:.45rem;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,95,224,.24)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-dark)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-soft);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(47,95,224,.4);outline-offset:2px}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow-hover);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-figure figcaption{font-size:.8rem;color:var(--ink-2);padding:.6rem .9rem;border-top:1px solid var(--line);background:#fff}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);font-weight:800}
+.hero-stats span{font-size:.85rem;color:var(--ink-2)}
+
+/* Sections */
+section{padding:3.2rem 0}
+.section-head{max-width:46em;margin-bottom:1.9rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800}
+.section-head p{color:var(--ink-2);margin:0}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+  color:var(--brand-dark);background:var(--brand-soft);padding:.25rem .7rem;border-radius:6px;margin-bottom:.8rem;
+}
+
+/* Feature grid */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c8d6fb}
+.card h3{font-size:1.08rem;font-weight:700;color:var(--ink)}
+.card p{font-size:.93rem;color:var(--ink-2);margin:0}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;margin-bottom:.9rem;
+}
+
+/* Workflow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;counter-reset:step}
+.flow-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;
+  position:relative;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.flow-item:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d6fb}
+.flow-item::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-12px;left:1rem;width:28px;height:28px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:.85rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(47,95,224,.3);
+}
+.flow-item h3{font-size:1rem;margin-top:.5rem}
+.flow-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* Filter & resources */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem;align-items:center}
+.filter-bar label{font-size:.86rem;color:var(--ink-2);font-weight:600}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.38rem .95rem;font-size:.86rem;font-weight:600;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-field{display:flex;gap:.5rem;flex:1;min-width:200px}
+.search-field input{
+  flex:1;border:1px solid var(--line);border-radius:10px;padding:.5rem .85rem;font-size:.9rem;
+  background:#fff;color:var(--ink);outline-offset:2px;
+}
+.search-field input:focus{border-color:var(--brand);outline:2px solid rgba(47,95,224,.22)}
+.res-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.res-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.res-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c8d6fb}
+.res-item figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#eef2fb}
+.res-item figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.res-item:hover figure img{transform:scale(1.05)}
+.res-body{padding:1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.res-badge{font-size:.74rem;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);padding:.16rem .6rem;border-radius:6px;align-self:flex-start}
+.res-body h3{font-size:1.02rem;margin:0}
+.res-body p{font-size:.88rem;color:var(--ink-2);margin:0;flex:1}
+.res-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding-top:.35rem;border-top:1px solid var(--line)}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.32rem .72rem;
+  font-size:.82rem;font-weight:600;color:var(--ink-2);display:inline-flex;gap:.3rem;align-items:center;
+  transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mini-btn:focus-visible{outline:2px solid rgba(47,95,224,.4);outline-offset:2px}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:14px;padding:2rem;font-size:.92rem}
+
+/* Insights */
+.insight-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center}
+.insight-figure{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.insight-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.insight-list li{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:.95rem 1.1rem;transition:transform .2s,box-shadow .2s;
+}
+.insight-list li:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.insight-list strong{display:block;font-size:.98rem;color:var(--brand-dark)}
+.insight-list span{font-size:.88rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:#c8d6fb;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;padding:1.05rem 1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-size:1rem;font-weight:700;color:var(--ink);
+}
+.faq-q .ico{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:transform .25s,background .2s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* CTA */
+.cta-band{
+  background:linear-gradient(135deg,#1e3fa8,#2f5fe0 55%,#4a78f0);
+  border-radius:22px;color:#fff;padding:2.6rem;display:grid;grid-template-columns:1.2fr .8fr;
+  gap:1.8rem;align-items:center;box-shadow:0 18px 44px rgba(30,63,168,.28);
+}
+.cta-band h2{color:#fff;font-size:clamp(1.35rem,2.6vw,1.85rem)}
+.cta-band p{color:rgba(255,255,255,.88);margin:0}
+.cta-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:flex-end}
+.cta-actions .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff}
+.cta-actions .btn-ghost:hover{background:rgba(255,255,255,.24)}
+.cta-actions .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.cta-actions .btn-primary:hover{background:#eef2ff}
+
+/* Footer */
+.site-footer{background:#141a2b;color:#c3cadb;padding:2.8rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.footer-brand .logo{color:#fff;margin-bottom:.8rem}
+.footer-brand p{font-size:.88rem;color:#98a2ba;max-width:26em}
+.footer-col h3{font-size:.92rem;color:#fff;margin-bottom:.9rem;letter-spacing:.02em}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.footer-col a{font-size:.87rem;color:#a8b2c8;transition:color .2s}
+.footer-col a:hover,.footer-col a:focus-visible{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8b95ad;
+}
+
+/* Toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#141a2b;color:#fff;padding:.72rem 1.2rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(47,95,224,.36);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:150;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.6rem 0}
+  .insight-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr;padding:2rem}
+  .cta-actions{justify-content:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 28px rgba(31,45,90,.12);flex-direction:column;align-items:stretch;
+    padding:.6rem 1rem 1rem;display:none;gap:.2rem;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem;border-radius:10px}
+  .header-cta{display:none}
+  section{padding:2.3rem 0}
+  .hero h1{font-size:1.65rem}
+  .hero-stats{gap:1.2rem}
+  .hero-stats strong{font-size:1.25rem}
+  .card{padding:1.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+@media (max-width:420px){
+  .wrap{padding:0 1rem}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#main" aria-label="短视频助手首页">
+      <span class="logo-mark" aria-hidden="true">短</span>
+      短视频助手
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="nav" id="siteNav" aria-label="页内导航">
+      <a href="#features">核心能力</a>
+      <a href="#workflow">创作流程</a>
+      <a href="#resources">模板资源</a>
+      <a href="#insights">行业洞察</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button class="header-cta" id="headerCta" type="button">立即体验</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">短视频助手 · 智能创作工作台</span>
+        <h1 id="heroTitle">让每一次短视频创作<em>更快、更稳、更有质感</em></h1>
+        <p class="lead">短视频助手把选题、脚本、剪辑、字幕、配音、封面与数据复盘收进同一个工作台。从一句灵感出发，到一条可直接发布的成片，平均时长压缩到原来的一半，让团队把精力留给创意本身。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#resources">查看模板资源</a>
+          <a class="btn btn-ghost" href="#workflow">了解创作流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12秒</strong><span>自动生成脚本初稿</span></div>
+          <div><strong>98%</strong><span>字幕识别准确率</span></div>
+          <div><strong>40%</strong><span>成片周期平均缩短</span></div>
+          <div><strong>3.6万+</strong><span>创作者与团队在使用</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=70"
+             alt="短视频助手工作台界面，展示素材轨道、自动字幕与成片预览区" width="1000" height="640" loading="eager">
+        <figcaption>短视频助手工作台：素材时间线、自动字幕轨道与实时预览同屏协作。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag">核心能力</span>
+        <h2 id="featuresTitle">一套工具覆盖短视频生产的全链路</h2>
+        <p>短视频助手围绕真实创作场景设计功能模块，避免功能堆叠带来的学习成本，让新手也能在半小时内完成第一条成片。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">稿</div>
+          <h3>脚本智能生成</h3>
+          <p>输入主题与目标受众，自动输出带钩子、结构节拍与结尾引导的脚本，支持按口播、剧情、测评等类型切换语感。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">剪</div>
+          <h3>自动剪辑与卡点</h3>
+          <p>智能识别口播停顿、长静音与重复片段，一键完成粗剪；同时依据背景音乐节拍自动对齐转场与镜头切换。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">字</div>
+          <h3>字幕与配音</h3>
+          <p>语音转写生成多语言字幕，字号、描边、位置一键套用模板；支持十余种音色合成配音，情绪与语速可细调。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">封</div>
+          <h3>封面与标题建议</h3>
+          <p>从成片自动抽取高分画面生成封面，搭配标题建议与关键词提示，帮助作品在推荐流中获得更高的点击意愿。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">析</div>
+          <h3>数据复盘看板</h3>
+          <p>统一汇总多平台播放、完播、互动与转化数据，定位流失节点与高光片段，给出下一轮选题的优化建议。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">协</div>
+          <h3>团队协作与素材库</h3>
+          <p>脚本、素材、成片与版本记录集中管理，支持按角色分配审校权限，避免反复传文件造成的版本混乱。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" aria-labelledby="workflowTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag">创作流程</span>
+        <h2 id="workflowTitle">四步完成一条可发布的短视频</h2>
+        <p>短视频助手把复杂操作拆成清晰节点，每一步都有明确产出，团队交接时不必反复口头解释。</p>
+      </div>
+      <div class="flow">
+        <article class="flow-item reveal">
+          <h3>选题立项</h3>
+          <p>在趋势库中挑选切入点，系统给出该主题的受众画像、常见结构与该规避的选题陷阱。</p>
+        </article>
+        <article class="flow-item reveal">
+          <h3>脚本定稿</h3>
+          <p>基于生成初稿逐句打磨，实时提示节奏时长与字数，确保口播内容不超时、不拖沓。</p>
+        </article>
+        <article class="flow-item reveal">
+          <h3>剪辑成片</h3>
+          <p>导入素材后自动粗剪、加字幕、匹配配乐与转场，创作者只需微调关键镜头的衔接感。</p>
+        </article>
+        <article class="flow-item reveal">
+          <h3>复盘迭代</h3>
+          <p>发布后回看完播曲线与互动数据，把有效片段沉淀为可复用模板，形成稳定的内容资产。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" aria-labelledby="resourcesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag">模板资源</span>
+        <h2 id="resourcesTitle">按场景挑选适合你的短视频助手模板</h2>
+        <p>下面的模板均基于真实选题场景整理，可按分类筛选，也可直接搜索关键词快速定位。收藏后会保留在当前浏览器中，方便下次继续使用。</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <label for="searchInput">搜索模板</label>
+        <div class="search-field">
+          <input id="searchInput" type="search" placeholder="例如：口播、测评、教程、探店" aria-label="搜索模板资源">
+        </div>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar" role="group" aria-label="模板分类筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="口播" aria-pressed="false">口播</button>
+        <button class="chip" type="button" data-filter="测评" aria-pressed="false">测评</button>
+        <button class="chip" type="button" data-filter="教程" aria-pressed="false">教程</button>
+        <button class="chip" type="button" data-filter="探店" aria-pressed="false">探店</button>
+      </div>
+
+      <div class="res-list" id="resList" aria-live="polite">
+        <article class="res-item reveal" data-cat="口播" data-keywords="口播 观点 知识 节奏">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=700&q=70"
+                 alt="创作者在纯色背景前使用短视频助手录制口播内容" width="700" height="394" loading="lazy">
+          </figure>
+          <div class="res-body">
+            <span class="res-badge">口播</span>
+            <h3>知识口播三分钟结构</h3>
+            <p>适合知识分享类账号，模板内置开场钩子、三点论述与结尾引导，字幕样式已适配手机竖屏阅读。</p>
+            <div class="res-actions">
+              <button class="mini-btn like" type="button" data-count="128" aria-label="为知识口播三分钟结构点赞"><span aria-hidden="true">♡</span> <span class="num">128</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false" aria-label="收藏知识口播三分钟结构"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-item reveal" data-cat="测评" data-keywords="测评 数码 对比 参数">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=70"
+                 alt="桌面上的数码产品与短视频助手测评脚本卡片" width="700" height="394" loading="lazy">
+          </figure>
+          <div class="res-body">
+            <span class="res-badge">测评</span>
+            <h3>数码产品对比测评</h3>
+            <p>自动生成参数对照表与分屏对比镜头，突出差异点与适用人群，减少反复手动排版的繁琐操作。</p>
+            <div class="res-actions">
+              <button class="mini-btn like" type="button" data-count="96" aria-label="为数码产品对比测评点赞"><span aria-hidden="true">♡</span> <span class="num">96</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false" aria-label="收藏数码产品对比测评"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-item reveal" data-cat="教程" data-keywords="教程 步骤 干货 演示">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=700&q=70"
+                 alt="屏幕上的操作演示画面，配合短视频助手教程字幕与步骤标注" width="700" height="394" loading="lazy">
+          </figure>
+          <div class="res-body">
+            <span class="res-badge">教程</span>
+            <h3>步骤型操作教程</h3>
+            <p>为每个操作步骤自动编号并生成对应字幕，画面放大与重点圈选区域可批量标注，讲解更清晰。</p>
+            <div class="res-actions">
+              <button class="mini-btn like" type="button" data-count="152" aria-label="为步骤型操作教程点赞"><span aria-hidden="true">♡</span> <span class="num">152</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false" aria-label="收藏步骤型操作教程"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-item reveal" data-cat="探店" data-keywords="探店 美食 氛围 门店">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=70"
+                 alt="暖光环境下的餐饮门店内景，用于短视频助手探店模板示例" width="700" height="394" loading="lazy">
+          </figure>
+          <div class="res-body">
+            <span class="res-badge">探店</span>
+            <h3>门店探店氛围短片</h3>
+            <p>按环境、招牌、细节与评价四段组织素材，自动匹配轻快配乐与转场，突出口味与人气氛围。</p>
+            <div class="res-actions">
+              <button class="mini-btn like" type="button" data-count="118" aria-label="为门店探店氛围短片点赞"><span aria-hidden="true">♡</span> <span class="num">118</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false" aria-label="收藏门店探店氛围短片"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-item reveal" data-cat="口播" data-keywords="口播 访谈 观点 人物">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=700&q=70"
+                 alt="人物访谈录制现场的双机位画面与短视频助手字幕轨道" width="700" height="394" loading="lazy">
+          </figure>
+          <div class="res-body">
+            <span class="res-badge">口播</span>
+            <h3>人物观点访谈</h3>
+            <p>支持双机位自动切换与关键词高亮字幕，把长对话拆成可独立传播的片段，提高内容复用率。</p>
+            <div class="res-actions">
+              <button class="mini-btn like" type="button" data-count="74" aria-label="为人物观点访谈点赞"><span aria-hidden="true">♡</span> <span class="num">74</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false" aria-label="收藏人物观点访谈"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="res-item reveal" data-cat="测评" data-keywords="测评 好物 对比 开箱">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=70"
+                 alt="好物开箱场景中的包装盒与展示台，短视频助手测评模板示例" width="700" height="394" loading="lazy">
+          </figure>
+          <div class="res-body">
+            <span class="res-badge">测评</span>
+            <h3>开箱好物速评</h3>
+            <p>三段式快节奏模板，依次呈现包装、上手体验与适用建议，配合节奏卡点让信息密度更高。</p>
+            <div class="res-actions">
+              <button class="mini-btn like" type="button" data-count="63" aria-label="为开箱好物速评点赞"><span aria-hidden="true">♡</span> <span class="num">63</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false" aria-label="收藏开箱好物速评"><span aria-hidden="true">☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" aria-labelledby="insightsTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag">行业洞察</span>
+        <h2 id="insightsTitle">短视频助手如何改变内容团队的日常</h2>
+        <p>当工具承担重复劳动，创作者的判断力与审美就成为真正的分水岭。以下观察来自长期使用短视频助手的创作团队反馈。</p>
+      </div>
+      <div class="insight-grid">
+        <figure class="insight-figure reveal">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=70"
+               alt="内容团队围绕屏幕讨论短视频助手生成的剪辑方案与数据看板" width="900" height="600" loading="lazy">
+        </figure>
+        <ul class="insight-list">
+          <li class="reveal">
+            <strong>粗剪交给工具，精修留给人</strong>
+            <span>大量定长镜头、静音片段与字幕对齐由短视频助手自动处理，创作者把时间集中在前三秒钩子与情绪转折上。</span>
+          </li>
+          <li class="reveal">
+            <strong>脚本前置，减少返工成本</strong>
+            <span>先定结构再拍素材，配合时长预估功能，团队在拍摄阶段就能发现内容冗余，显著降低后期重剪的概率。</span>
+          </li>
+          <li class="reveal">
+            <strong>数据沉淀为可复用的经验</strong>
+            <span>把高完播片段的节奏、字幕密度与配乐类型整理成模板，新成员接手账号时不必从零摸索。</span>
+          </li>
+          <li class="reveal">
+            <strong>多平台分发保持品牌一致</strong>
+            <span>一次剪辑自动适配不同画幅与时长要求，字幕与片尾信息随平台同步调整，减少重复导出带来的细节偏差。</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag">常见问题</span>
+        <h2 id="faqTitle">关于短视频助手的常见疑问</h2>
+        <p>整理自创作者在使用过程中最常提到的几个问题，帮助你更快判断它是否适合自己的工作方式。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">短视频助手适合完全没有剪辑经验的新手吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>适合。模板库已内置脚本结构与字幕样式，导入素材后按提示逐步操作即可完成成片。系统会在关键节点给出时长和节奏建议，减少反复试错。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">自动生成的脚本可以直接用于拍摄吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>脚本初稿更接近结构化提纲，包含开头钩子、主体分段与结尾引导。建议创作者结合自身口吻补充具体案例与个人表达，这样成片会更自然、更有辨识度。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">字幕识别支持方言和专业词汇吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>短视频助手的字幕模块支持常见方言区的口音识别，并提供专业词库自定义入口。对于品牌名、产品型号等专有名词，可提前录入词典以提升识别准确率。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">团队多人协作时如何避免文件版本混乱？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>所有脚本、素材与成片都保存在统一项目中，每次修改自动生成版本记录。管理员可为不同角色设置审校与发布权限，审阅意见直接标注在时间线上。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">数据复盘看板统计哪些指标？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>看板覆盖播放量、完播曲线、平均观看时长、互动与转化等核心指标，并可定位到具体时间段，帮助判断哪一段内容吸引了观众、哪一段造成了流失。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2 id="ctaTitle">把重复劳动交给短视频助手，把创意留给自己</h2>
+          <p>从一个选题到一条成片，短视频助手陪你把每一次创作都做得更从容。现在创建项目，即可体验完整的脚本、剪辑与复盘流程。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="ctaStart" type="button">创建我的第一个项目</button>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-mark" aria-hidden="true">短</span>短视频助手</div>
+        <p>短视频助手是一款面向个人创作者与内容团队的智能短视频创作平台，覆盖脚本生成、自动剪辑、字幕配音、封面设计与数据复盘，帮助团队稳定产出优质内容。</p>
+      </div>
+      <div class="footer-col">
+        <h3>产品能力</h3>
+        <ul>
+          <li><a href="#features">脚本智能生成</a></li>
+          <li><a href="#features">自动剪辑与卡点</a></li>
+          <li><a href="#features">字幕与配音</a></li>
+          <li><a href="#features">数据复盘看板</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>资源与学习</h3>
+        <ul>
+          <li><a href="#resources">场景模板库</a></li>
+          <li><a href="#workflow">创作流程说明</a></li>
+          <li><a href="#insights">团队实践洞察</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>关于我们</h3>
+        <ul>
+          <li><a href="#main">品牌介绍</a></li>
+          <li><a href="#ctaTitle">开始使用</a></li>
+          <li><a href="#resources">模板更新记录</a></li>
+          <li><a href="#insights">内容方法论</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 短视频助手 · 智能短视频创作平台</span>
+      <span>让好内容更快被看见</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.duanshipinzhu-shou.example/#website",
+      "name":"短视频助手",
+      "url":"https://www.duanshipinzhu-shou.example/",
+      "inLanguage":"zh-CN",
+      "description":"短视频助手是一站式智能短视频创作平台，提供脚本生成、自动剪辑、字幕配音、封面设计与数据复盘能力。"
+    },
+    {
+      "@type":"SoftwareApplication",
+      "name":"短视频助手",
+      "applicationCategory":"MultimediaApplication",
+      "operatingSystem":"Web",
+      "description":"短视频助手提供脚本生成、自动剪辑、字幕配音、封面设计与数据复盘等智能创作能力，面向个人创作者与内容团队。",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"短视频助手适合完全没有剪辑经验的新手吗？","acceptedAnswer":{"@type":"Answer","text":"适合。模板库已内置脚本结构与字幕样式，导入素材后按提示逐步操作即可完成成片。"}},
+        {"@type":"Question","name":"自动生成的脚本可以直接用于拍摄吗？","acceptedAnswer":{"@type":"Answer","text":"脚本初稿更接近结构化提纲，建议创作者结合自身口吻补充具体案例与个人表达。"}},
+        {"@type":"Question","name":"数据复盘看板统计哪些指标？","acceptedAnswer":{"@type":"Answer","text":"看板覆盖播放量、完播曲线、平均观看时长、互动与转化等核心指标。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Mobile nav toggle */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function(){
+      var open = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  /* Toast helper */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* Header CTA + CTA start */
+  function goResources(){
+    var target = document.getElementById('resources');
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    showToast('已定位到模板资源区，可先筛选场景模板');
+  }
+  var headerCta = document.getElementById('headerCta');
+  if(headerCta) headerCta.addEventListener('click', goResources);
+  var ctaStart = document.getElementById('ctaStart');
+  if(ctaStart) ctaStart.addEventListener('click', function(){
+    showToast('项目创建入口已就绪，可先收藏模板后开始');
+    document.getElementById('resources').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* Copy link */
+  var copyLink = document.getElementById('copyLink');
+  if(copyLink) copyLink.addEventListener('click', function(){
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给同事');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* Filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var searchInput = document.getElementById('searchInput');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#resList .res-item'));
+  var resList = document.getElementById('resList');
+  var currentFilter = 'all';
+
+  function emptyNode(){
+    var d = document.createElement('div');
+    d.className = 'empty-tip';
+    d.id = 'emptyTip';
+    d.textContent = '没有找到匹配的模板，试试更短的关键词或切换到“全部”分类。';
+    return d;
+  }
+  function applyFilter(){
+    var kw = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(item){
+      var cat = item.getAttribute('data-cat') || '';
+      var kws = (item.getAttribute('data-keywords') || '') + ' ' + item.textContent;
+      var matchCat = currentFilter === 'all' || cat === currentFilter;
+      var matchKw = !kw || kws.toLowerCase().indexOf(kw) !== -1;
+      var ok = matchCat && matchKw;
+      item.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var tip = document.getElementById('emptyTip');
+    if(shown === 0){
+      if(!tip && resList) resList.appendChild(emptyNode());
+    } else if(tip){
+      tip.remove();
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter') || 'all';
+      applyFilter();
+    });
+  });
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+    });
+  }
+
+  /* Like + Favourite buttons */
+  document.querySelectorAll('#resList .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var active = btn.classList.toggle('on');
+      if(numEl) numEl.textContent = active ? (base + 1) : base;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if(active) showToast('已点赞，感谢你的支持');
+    });
+  });
+  document.querySelectorAll('#resList .fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.innerHTML = on ? '<span aria-hidden="true">★</span> 已收藏' : '<span aria-hidden="true">☆</span> 收藏';
+      showToast(on ? '已收藏该模板，可在收藏夹中查看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    if(!q || !a) return;
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('#faqList .faq-item.open').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          var oq = other.querySelector('.faq-q');
+          var oa = other.querySelector('.faq-a');
+          if(oq) oq.setAttribute('aria-expanded','false');
+          if(oa) oa.style.maxHeight = '0px';
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight = '0px';
+      } else {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* Back to top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(backTop) backTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  if(backTop) backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* Active nav highlight */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#siteNav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href');
+    return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+  });
+  function syncNav(){
+    var pos = window.scrollY + 120;
+    var activeIndex = -1;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) activeIndex = i;
+    });
+    navLinks.forEach(function(a, i){
+      if(i === activeIndex) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+})();
+</script>
+</body>
+</html>
